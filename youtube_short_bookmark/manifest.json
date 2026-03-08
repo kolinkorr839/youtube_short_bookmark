@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 1-Letter Bookmark",
+  "version": "1.0",
+  "description": "Save YouTube bookmark using first letter of title in Bookmarks Bar",
+  "permissions": ["bookmarks", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "save_short_bookmark": {
+      "suggested_key": {
+        "mac": "Command+Shift+D",
+        "default": "Ctrl+Shift+D"
+      },
+      "description": "Save YouTube bookmark"
+    }
+  }
+}
