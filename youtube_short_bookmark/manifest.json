@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "YouTube 1-Letter Bookmark",
+  "name": "YouTube 1-Letter Bookmark (Hover)",
   "version": "1.0",
-  "description": "Save YouTube bookmark using first letter of title in Bookmarks Bar",
-  "permissions": ["bookmarks", "tabs"],
+  "description": "Save YouTube video bookmark using first letter of title on hover",
+  "permissions": ["bookmarks", "tabs", "activeTab", "scripting"],
   "background": {
     "service_worker": "background.js"
   },
@@ -15,5 +15,12 @@
       },
       "description": "Save YouTube bookmark"
     }
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "all_frames": false
+    }
+  ]
 }
