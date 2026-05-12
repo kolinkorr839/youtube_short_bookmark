@@ -1,39 +1,23 @@
-let hoveredVideoAnchor = null;
+let hoveredAnchor = null;
 
-// Track hovered video links
 document.addEventListener("mouseover", (e) => {
-  const anchor = e.target.closest("a#video-title");
-  if (anchor && anchor.href.includes("watch")) {
-    hoveredVideoAnchor = anchor;
+  const anchor = e.target.closest("a");
+  if (anchor && anchor.href && anchor.href.startsWith("http")) {
+    hoveredAnchor = anchor;
   }
 });
 
 document.addEventListener("mouseout", (e) => {
-  const anchor = e.target.closest("a#video-title");
-  if (anchor && hoveredVideoAnchor && anchor.href === hoveredVideoAnchor.href) {
-    hoveredVideoAnchor = null;
+  const anchor = e.target.closest("a");
+  if (anchor && hoveredAnchor && anchor.href === hoveredAnchor.href) {
+    hoveredAnchor = null;
   }
 });
 
-// Listen for Command+Shift+D (Mac) or Ctrl+Shift+D (Windows)
-document.addEventListener("keydown", (e) => {
-  const isMac = navigator.platform.toUpperCase().includes("MAC");
-  if (
-    hoveredVideoAnchor &&
-    e.key.toUpperCase() === "D" &&
-    ((isMac && e.metaKey && e.shiftKey) || (!isMac && e.ctrlKey && e.shiftKey))
-  ) {
-    e.preventDefault(); // stop browser default behavior
-
-    const videoUrl = hoveredVideoAnchor.href;
-    const title = hoveredVideoAnchor.textContent.trim();
-    const shortName = title.charAt(0).toUpperCase();
-
-    // Create the bookmark directly
-    chrome.bookmarks.create({
-      parentId: "1", // Bookmarks Bar
-      title: shortName,
-      url: videoUrl
-    });
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.action === "get-hovered-bookmark" && hoveredAnchor) {
+    sendResponse({ url: hoveredAnchor.href });
+  } else {
+    sendResponse({});
   }
 });

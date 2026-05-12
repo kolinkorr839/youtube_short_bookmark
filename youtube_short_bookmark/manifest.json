@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "YouTube 1-Letter Bookmark (Hover)",
-  "version": "1.0",
-  "description": "Save YouTube video bookmark using first letter of title on hover",
+  "name": "1-Letter Bookmark (Hover)",
+  "version": "1.2",
+  "description": "Save a random-letter bookmark for the hovered link on any site",
   "permissions": ["bookmarks", "tabs", "activeTab", "scripting"],
   "background": {
     "service_worker": "background.js"
@@ -13,12 +13,12 @@
         "mac": "Command+Shift+D",
         "default": "Ctrl+Shift+D"
       },
-      "description": "Save YouTube bookmark"
+      "description": "Save bookmark for hovered link"
     }
   },
   "content_scripts": [
     {
-      "matches": ["*://*.youtube.com/*"],
+      "matches": ["*://*/*"],
       "js": ["content.js"],
       "all_frames": false
     }
